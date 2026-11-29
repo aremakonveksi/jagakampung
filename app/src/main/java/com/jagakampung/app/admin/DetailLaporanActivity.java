@@ -4,8 +4,6 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.util.Base64;
 import android.view.View;
@@ -45,6 +43,7 @@ public class DetailLaporanActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_detail_laporan);
+        com.jagakampung.app.EdgeToEdge.padRoot(this, true);
 
         Intent i = getIntent();
         idLaporan = i.getStringExtra("id");
@@ -57,15 +56,9 @@ public class DetailLaporanActivity extends Activity {
         ((TextView) findViewById(R.id.tvAlamat)).setText(i.getStringExtra("alamat"));
         ((TextView) findViewById(R.id.tvPelapor)).setText(i.getStringExtra("pelapor"));
 
-        // Label status berwarna
+        // Label status berwarna (token jk_st_*)
         TextView tvStatus = findViewById(R.id.tvStatus);
-        tvStatus.setText(status.substring(0, 1).toUpperCase() + status.substring(1));
-        int warna = warnaStatus(status);
-        tvStatus.setTextColor(warna);
-        GradientDrawable chip = new GradientDrawable();
-        chip.setCornerRadius(dp(8));
-        chip.setColor(Color.argb(38, Color.red(warna), Color.green(warna), Color.blue(warna)));
-        tvStatus.setBackground(chip);
+        com.jagakampung.app.StatusUi.gayaiLabel(tvStatus, status, this);
 
         // Foto dimuat dari Firebase (laporanFoto/{id})
         muatFoto();
@@ -76,12 +69,8 @@ public class DetailLaporanActivity extends Activity {
         }
         buatPilihanStatus();
 
-        // Tombol simpan
+        // Tombol simpan: gaya dari style JkTombol (ripple + animasi tekan)
         btnSimpan = findViewById(R.id.btnSimpan);
-        GradientDrawable bg = new GradientDrawable();
-        bg.setCornerRadius(dp(14));
-        bg.setColor(Color.parseColor("#10766B"));
-        btnSimpan.setBackground(bg);
         btnSimpan.setOnClickListener(v -> simpan());
 
         findViewById(R.id.tvKembali).setOnClickListener(v -> finish());
@@ -94,9 +83,11 @@ public class DetailLaporanActivity extends Activity {
         for (String kode : KODE_STATUS) {
             TextView chip = new TextView(this);
             chip.setTag(kode);
-            chip.setText(kode.substring(0, 1).toUpperCase() + kode.substring(1));
+            chip.setText(com.jagakampung.app.StatusUi.label(kode));
             chip.setTextSize(14);
-            chip.setTypeface(null, android.graphics.Typeface.BOLD);
+            chip.setGravity(android.view.Gravity.CENTER);
+            chip.setBackgroundResource(R.drawable.bg_chip_status);
+            chip.setTextColor(getColorStateList(R.color.jk_chip_text));
             chip.setPadding(dp(14), dp(8), dp(14), dp(8));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -115,18 +106,7 @@ public class DetailLaporanActivity extends Activity {
     private void gayaPilihanStatus() {
         for (TextView chip : chipStatus) {
             String kode = (String) chip.getTag();
-            int warna = warnaStatus(kode);
-            GradientDrawable g = new GradientDrawable();
-            g.setCornerRadius(dp(20));
-            if (kode.equals(statusPilihan)) {
-                g.setColor(warna);
-                chip.setTextColor(Color.WHITE);
-            } else {
-                g.setColor(Color.WHITE);
-                g.setStroke(dp(1), warna);
-                chip.setTextColor(warna);
-            }
-            chip.setBackground(g);
+            chip.setSelected(kode.equals(statusPilihan));
         }
     }
 
@@ -176,7 +156,7 @@ public class DetailLaporanActivity extends Activity {
                 finish();   // daftar laporan otomatis ikut diperbarui
             } else {
                 btnSimpan.setEnabled(true);
-                btnSimpan.setText("Simpan Perubahan");
+                btnSimpan.setText("Simpan perubahan");
                 Exception e = task.getException();
                 Toast.makeText(this, "Gagal: " + (e == null ? "tidak diketahui" : e.getMessage()),
                         Toast.LENGTH_LONG).show();
@@ -226,15 +206,5 @@ public class DetailLaporanActivity extends Activity {
 
     private int dp(int nilai) {
         return Math.round(nilai * getResources().getDisplayMetrics().density);
-    }
-
-    private int warnaStatus(String status) {
-        switch (status) {
-            case "ditinjau":  return Color.parseColor("#F2B233");
-            case "diproses":  return Color.parseColor("#3B82F6");
-            case "selesai":   return Color.parseColor("#2E9E5B");
-            case "ditolak":   return Color.parseColor("#E5484D");
-            default:          return Color.parseColor("#9E9E9E");
-        }
     }
 }

@@ -90,6 +90,7 @@ public class LaporanForm extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_warga_form_laporan);
+        com.jagakampung.app.EdgeToEdge.padRoot(this, true);
 
         etJudul = findViewById(R.id.etJudul);
         etDeskripsi = findViewById(R.id.etDeskripsi);

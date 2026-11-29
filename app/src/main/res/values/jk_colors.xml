@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jk_bg">#F6F7F5</color>
+    <color name="jk_surface">#FFFFFF</color>
+    <color name="jk_surface_alt">#EEF1EF</color>
+    <color name="jk_border">#D5DAE1</color>
+    <color name="jk_border_strong">#7B8594</color>
+    <color name="jk_text">#1B2430</color>
+    <color name="jk_text_secondary">#4A5565</color>
+    <color name="jk_text_muted">#667085</color>
+    <color name="jk_primary">#0F6B5F</color>
+    <color name="jk_primary_dark">#0B4F46</color>
+    <color name="jk_primary_tint">#E3F1EE</color>
+    <color name="jk_danger">#B42318</color>
+    <!-- Ripple netral untuk permukaan terang (8% tinta) -->
+    <color name="jk_ripple">#141B2430</color>
+
+    <!-- "Dilaporkan" = belum disentuh: lencana solid gelap, paling menonjol -->
+    <color name="jk_st_dilaporkan_fg">#FFFFFF</color>
+    <color name="jk_st_dilaporkan_bg">#1B2430</color>
+    <color name="jk_st_dilaporkan_bar">#1B2430</color>
+    <color name="jk_st_ditinjau_fg">#7A4B00</color>
+    <color name="jk_st_ditinjau_bg">#FDF0D5</color>
+    <color name="jk_st_ditinjau_bar">#B7791F</color>
+    <color name="jk_st_diproses_fg">#1D4E9E</color>
+    <color name="jk_st_diproses_bg">#E3EDFB</color>
+    <color name="jk_st_diproses_bar">#2563C9</color>
+    <color name="jk_st_selesai_fg">#17653A</color>
+    <color name="jk_st_selesai_bg">#DFF3E6</color>
+    <color name="jk_st_selesai_bar">#1E8449</color>
+    <color name="jk_st_ditolak_fg">#A32424</color>
+    <color name="jk_st_ditolak_bg">#FBE4E4</color>
+    <color name="jk_st_ditolak_bar">#B42318</color>
+</resources>

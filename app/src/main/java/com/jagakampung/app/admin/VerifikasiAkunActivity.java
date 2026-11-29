@@ -3,8 +3,6 @@ package com.jagakampung.app.admin;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.InputType;
 import android.view.Gravity;
@@ -33,10 +31,8 @@ import java.util.Map;
 
 public class VerifikasiAkunActivity extends Activity {
 
-    // Warna sesuai desain Rizal (colors.xml Gaya A)
-    private static final int WARNA_PENDING = Color.parseColor("#FBB315");
-    private static final int WARNA_SETUJU = Color.parseColor("#10766B");
-    private static final int WARNA_TOLAK = Color.parseColor("#E5484D");
+    // Status akun "pending" memakai token kuning yang sama dengan status laporan "ditinjau".
+    private static final String STATUS_PENDING = "ditinjau";
 
     // Satu akun warga (field sama dengan node "users" di Firebase)
     static class Akun {
@@ -62,6 +58,7 @@ public class VerifikasiAkunActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_verifikasi_akun);
+        com.jagakampung.app.EdgeToEdge.padRoot(this, true);
 
         usersRef = FirebaseDatabase.getInstance().getReference("users");
 
@@ -70,6 +67,8 @@ public class VerifikasiAkunActivity extends Activity {
         list.setAdapter(adapter);
 
         ((TextView) findViewById(R.id.tvJumlah)).setText("Memuat data...");
+        findViewById(R.id.tvKembali).setOnClickListener(v -> finish());
+        findViewById(R.id.btnKeDashboard).setOnClickListener(v -> finish());
     }
 
     // ===== MEMBACA DATA DARI FIREBASE =====
@@ -117,16 +116,16 @@ public class VerifikasiAkunActivity extends Activity {
         return nilai == null ? "-" : nilai;
     }
 
-    // Jumlah akun menunggu + teks kosong
+    // Jumlah akun menunggu; saat kosong pakai satu empty state (tanpa teks ganda)
     private void perbaruiTampilan() {
         TextView tvJumlah = findViewById(R.id.tvJumlah);
-        if (pending.isEmpty()) {
-            tvJumlah.setText("Semua pendaftaran sudah diproses");
-        } else {
-            tvJumlah.setText(pending.size() + " akun menunggu verifikasi");
-        }
-        findViewById(R.id.tvKosong).setVisibility(
-                sudahMemuat && pending.isEmpty() ? View.VISIBLE : View.GONE);
+        boolean kosong = sudahMemuat && pending.isEmpty();
+
+        tvJumlah.setVisibility(kosong ? View.GONE : View.VISIBLE);
+        if (!kosong) tvJumlah.setText(pending.size() + " akun menunggu verifikasi");
+
+        findViewById(R.id.boxKosong).setVisibility(kosong ? View.VISIBLE : View.GONE);
+        findViewById(R.id.listAkun).setVisibility(kosong ? View.GONE : View.VISIBLE);
         adapter.notifyDataSetChanged();
     }
 
@@ -150,8 +149,8 @@ public class VerifikasiAkunActivity extends Activity {
     private void tolak(final Akun a) {
         final EditText etAlasan = new EditText(this);
         etAlasan.setHint("Contoh: data RT/RW tidak sesuai");
-        etAlasan.setTextColor(Color.parseColor("#444853"));
-        etAlasan.setHintTextColor(Color.parseColor("#9E9E9E"));
+        etAlasan.setTextColor(getColor(R.color.jk_text));
+        etAlasan.setHintTextColor(getColor(R.color.jk_text_muted));
         etAlasan.setInputType(InputType.TYPE_CLASS_TEXT
                 | InputType.TYPE_TEXT_FLAG_MULTI_LINE
                 | InputType.TYPE_TEXT_FLAG_CAP_SENTENCES);
@@ -171,7 +170,8 @@ public class VerifikasiAkunActivity extends Activity {
                 .create();
         dialog.show();
 
-        dialog.getButton(DialogInterface.BUTTON_POSITIVE).setTextColor(WARNA_TOLAK);
+        dialog.getButton(DialogInterface.BUTTON_POSITIVE)
+                .setTextColor(getColor(R.color.jk_danger));
         dialog.getButton(DialogInterface.BUTTON_POSITIVE).setOnClickListener(v -> {
             String alasan = etAlasan.getText().toString().trim();
             if (alasan.isEmpty()) {
@@ -224,31 +224,14 @@ public class VerifikasiAkunActivity extends Activity {
             ((TextView) convertView.findViewById(R.id.tvRtRw))
                     .setText("RT " + a.rt + " / RW " + a.rw);
 
-            // Label "Menunggu" berwarna kuning
+            // Label "Menunggu": latar dari token, bukan hex lokal
             TextView tvStatus = convertView.findViewById(R.id.tvStatusAkun);
-            tvStatus.setTextColor(Color.parseColor("#9A6B00"));
-            GradientDrawable chip = new GradientDrawable();
-            chip.setCornerRadius(dp(8));
-            chip.setColor(Color.argb(46, Color.red(WARNA_PENDING),
-                    Color.green(WARNA_PENDING), Color.blue(WARNA_PENDING)));
-            tvStatus.setBackground(chip);
+            com.jagakampung.app.StatusUi.gayaiLabel(tvStatus, STATUS_PENDING, VerifikasiAkunActivity.this);
 
-            // Tombol Setujui: hijau penuh
             Button btnSetujui = convertView.findViewById(R.id.btnSetujui);
-            GradientDrawable bgSetuju = new GradientDrawable();
-            bgSetuju.setCornerRadius(dp(12));
-            bgSetuju.setColor(WARNA_SETUJU);
-            btnSetujui.setBackground(bgSetuju);
             btnSetujui.setOnClickListener(v -> setujui(a));
 
-            // Tombol Tolak: garis merah
             Button btnTolak = convertView.findViewById(R.id.btnTolak);
-            GradientDrawable bgTolak = new GradientDrawable();
-            bgTolak.setCornerRadius(dp(12));
-            bgTolak.setColor(Color.WHITE);
-            bgTolak.setStroke(dp(1), WARNA_TOLAK);
-            btnTolak.setBackground(bgTolak);
-            btnTolak.setTextColor(WARNA_TOLAK);
             btnTolak.setOnClickListener(v -> tolak(a));
 
             return convertView;

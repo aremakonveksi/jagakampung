@@ -24,8 +24,8 @@ android {
         applicationId = "com.jagakampung.app"
         minSdk = 23
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 8
+        versionName = "1.7"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

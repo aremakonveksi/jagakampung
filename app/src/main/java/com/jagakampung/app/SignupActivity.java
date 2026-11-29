@@ -32,6 +32,7 @@ public class SignupActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_signup);
+        EdgeToEdge.padRoot(this, true);
 
         auth = FirebaseAuth.getInstance();
         usersRepository = new UsersRepository();

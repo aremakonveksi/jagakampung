@@ -1,98 +1,126 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Detail laporan (warga): status, isi laporan, lalu tanggapan admin. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lp_bg"
-    android:fillViewport="true"
-    android:fitsSystemWindows="true">
+    android:background="@color/jk_bg"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="24dp">
+        android:paddingStart="20dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="32dp">
 
         <TextView
             android:id="@+id/tvJudul"
-            style="@style/LpJudulHalaman"
-            android:text="Detail Laporan" />
+            style="@style/JkJudul"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Detail laporan" />
 
         <TextView
             android:id="@+id/tvInfo"
-            style="@style/LpSubJudul"
-            android:layout_marginTop="6dp"
-            android:textSize="14sp" />
+            style="@style/JkKeterangan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp" />
 
         <TextView
             android:id="@+id/tvStatus"
+            style="@style/JkBadge"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/lp_bg_badge"
-            android:paddingStart="12dp"
-            android:paddingTop="5dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="5dp"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:layout_marginTop="12dp" />
 
-        <TextView
-            style="@style/LpLabel"
-            android:layout_marginTop="24dp"
-            android:text="Deskripsi" />
+        <!-- Isi laporan -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_card"
+            android:orientation="vertical"
+            android:padding="16dp">
 
-        <TextView
-            android:id="@+id/tvDeskripsi"
-            style="@style/LpSubJudul"
-            android:textColor="@color/lp_text" />
+            <TextView
+                style="@style/JkLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Deskripsi" />
 
-        <TextView
-            style="@style/LpLabel"
-            android:text="Lokasi" />
+            <TextView
+                android:id="@+id/tvDeskripsi"
+                style="@style/JkIsi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
 
-        <TextView
-            android:id="@+id/tvLokasi"
-            style="@style/LpSubJudul"
-            android:textColor="@color/lp_text" />
+            <TextView
+                style="@style/JkLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Lokasi" />
 
-        <TextView
-            style="@style/LpLabel"
-            android:text="Foto" />
+            <TextView
+                android:id="@+id/tvLokasi"
+                style="@style/JkIsi"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp" />
+        </LinearLayout>
 
         <ImageView
             android:id="@+id/ivFoto"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
             android:adjustViewBounds="true"
+            android:background="@drawable/bg_card"
             android:contentDescription="Foto laporan"
             android:visibility="gone" />
 
         <TextView
             android:id="@+id/tvFotoKosong"
-            style="@style/LpSubJudul"
+            style="@style/JkKeterangan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_vertical"
             android:text="Tidak ada foto"
             android:visibility="gone" />
 
         <TextView
-            style="@style/LpLabel"
+            style="@style/JkSeksi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Tanggapan Admin" />
+            android:text="Tanggapan admin" />
 
         <LinearLayout
             android:id="@+id/boxTanggapan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
             android:orientation="vertical" />
 
         <TextView
             android:id="@+id/tvTanggapanKosong"
-            style="@style/LpSubJudul"
+            style="@style/JkKeterangan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:text="Belum ada tanggapan dari admin." />
 
-        <androidx.appcompat.widget.AppCompatButton
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnKembali"
-            style="@style/LpTombolOutline"
+            style="@style/JkTombolOutline"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
             android:layout_marginTop="28dp"
+            android:stateListAnimator="@animator/tombol_pencet"
             android:text="Kembali" />
     </LinearLayout>
 </ScrollView>

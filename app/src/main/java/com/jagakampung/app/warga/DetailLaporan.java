@@ -36,6 +36,7 @@ public class DetailLaporan extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_warga_detail_laporan);
+        com.jagakampung.app.EdgeToEdge.padRoot(this, true);
 
         tvJudul = findViewById(R.id.tvJudul);
         tvStatus = findViewById(R.id.tvStatus);
@@ -161,31 +162,17 @@ public class DetailLaporan extends AppCompatActivity {
         Collections.sort(daftar, (a, b) -> Long.compare(a.waktu, b.waktu));
 
         for (Item it : daftar) {
-            TextView kartu = new TextView(this);
-            String waktu = LaporanUtil.formatTanggal(it.waktu);
-            String kepala = it.statusBaru == null || it.statusBaru.isEmpty()
-                    ? waktu
-                    : labelStatus(it.statusBaru) + " • " + waktu;
-            kartu.setText(it.teks + "\n\n" + kepala);
-            kartu.setTextSize(14);
-            kartu.setTextColor(getResources().getColor(R.color.lp_text, getTheme()));
-            kartu.setBackgroundResource(R.drawable.lp_bg_card);
-            int p = dp(14);
-            kartu.setPadding(p, p, p, p);
+            View kartu = getLayoutInflater().inflate(R.layout.item_tanggapan, boxTanggapan, false);
 
-            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
-                    LinearLayout.LayoutParams.MATCH_PARENT,
-                    LinearLayout.LayoutParams.WRAP_CONTENT);
-            lp.bottomMargin = dp(10);
-            kartu.setLayoutParams(lp);
+            TextView tvStatusTanggapan = kartu.findViewById(R.id.tvStatusTanggapan);
+            com.jagakampung.app.StatusUi.gayaiLabel(tvStatusTanggapan, it.statusBaru, this);
+
+            ((TextView) kartu.findViewById(R.id.tvTeksTanggapan)).setText(it.teks);
+            ((TextView) kartu.findViewById(R.id.tvWaktuTanggapan))
+                    .setText(LaporanUtil.formatTanggal(it.waktu));
 
             boxTanggapan.addView(kartu);
         }
-    }
-
-    private String labelStatus(String status) {
-        String s = status.toLowerCase(java.util.Locale.ROOT);
-        return s.substring(0, 1).toUpperCase(java.util.Locale.ROOT) + s.substring(1);
     }
 
     private int dp(int nilai) {

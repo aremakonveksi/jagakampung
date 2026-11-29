@@ -1,19 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.JagaKampung" parent="Theme.MaterialComponents.Light.NoActionBar">
-        <item name="colorPrimary">@color/teal_primary</item>
-        <item name="colorPrimaryDark">@color/teal_dark</item>
-        <item name="colorAccent">@color/teal_primary</item>
-        <item name="android:windowBackground">@color/background</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
-        <item name="android:textColorSecondary">@color/text_secondary</item>
-        <item name="android:textColorHint">@color/text_secondary</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="colorOnBackground">@color/text_primary</item>
-        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorPrimary">@color/jk_primary</item>
+        <item name="colorPrimaryDark">@color/jk_primary_dark</item>
+        <item name="colorOnPrimary">@color/jk_surface</item>
+        <item name="colorAccent">@color/jk_primary</item>
+        <item name="colorSurface">@color/jk_surface</item>
+        <item name="android:windowBackground">@color/jk_bg</item>
+        <item name="android:textColorPrimary">@color/jk_text</item>
+        <item name="android:textColorSecondary">@color/jk_text_secondary</item>
+        <item name="android:textColorHint">@color/jk_text_muted</item>
+        <item name="colorOnSurface">@color/jk_text</item>
+        <item name="colorOnBackground">@color/jk_text</item>
+        <item name="colorControlNormal">@color/jk_text_secondary</item>
         <item name="android:forceDarkAllowed">false</item>
-        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
-        <item name="android:statusBarColor">@color/teal_dark</item>
-        <item name="android:navigationBarColor">@color/surface</item>
+        <item name="android:statusBarColor">@color/jk_bg</item>
+        <item name="android:navigationBarColor">@color/jk_bg</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="materialButtonStyle">@style/JkTombol</item>
     </style>
 </resources>

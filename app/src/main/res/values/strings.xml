@@ -17,6 +17,7 @@
 
     <string name="judul_masuk">Masuk ke akunmu</string>
     <string name="judul_daftar">Buat akun warga</string>
+    <string name="sub_daftar">Isi data diri kamu. Akun aktif setelah diverifikasi admin.</string>
     <string name="email_tidak_valid">Format email tidak valid</string>
     <string name="sandi_min_enam">Kata sandi minimal 6 karakter</string>
     <string name="nama_min_tiga">Nama minimal 3 karakter</string>
@@ -32,12 +33,13 @@
     <string name="status_pending">Menunggu verifikasi</string>
     <string name="status_approved">Terverifikasi</string>
     <string name="status_rejected">Ditolak</string>
+    <string name="akun_aktif">Akun kamu aktif. Kirim laporan kapan saja.</string>
     <string name="akun_menunggu">Akun kamu sedang menunggu verifikasi admin RT/RW.</string>
     <string name="akun_ditolak">Pendaftaran akun kamu ditolak.</string>
     <string name="akun_ditolak_alasan">Pendaftaran ditolak: %1$s</string>
-    <string name="menu_laporan">Laporan Warga</string>
-    <string name="buat_laporan">Buat Laporan Baru</string>
-    <string name="laporan_saya">Laporan Saya</string>
+    <string name="menu_laporan">Laporan warga</string>
+    <string name="buat_laporan">Buat laporan baru</string>
+    <string name="laporan_saya">Laporan saya</string>
 
     <!-- Notifikasi -->
     <string name="kanal_notif_nama">Informasi Jaga Kampung</string>
@@ -46,7 +48,7 @@
     <string name="notif_status_berubah">Status laporan kamu berubah</string>
 
     <!-- Update dalam aplikasi -->
-    <string name="tombol_update">UPDATE</string>
+    <string name="tombol_update">Periksa pembaruan</string>
     <string name="versi_terpasang">v%1$s</string>
     <string name="judul_update_tersedia">Update tersedia</string>
     <string name="pesan_update_tersedia">Versi baru %1$s sudah tersedia.\n\n%2$s\n\nUnduh sekarang?</string>

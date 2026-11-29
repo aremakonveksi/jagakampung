@@ -1,18 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  Nama lama dipertahankan sebagai alias ke token jk_* supaya kode Java dan
+  layout lama otomatis ikut tema baru tanpa diubah satu per satu.
+-->
 <resources>
-    <color name="teal_primary">#10766B</color>
-    <color name="teal_dark">#0E766D</color>
-    <color name="teal_soft">#48938E</color>
-    <color name="teal_light">#D9EAE8</color>
-    <color name="accent">#FBB315</color>
-    <color name="background">#F4F7FC</color>
-    <color name="surface">#FFFFFF</color>
-    <color name="text_primary">#444853</color>
-    <color name="text_secondary">#4E525D</color>
-    <color name="divider">#E8EDF3</color>
+    <color name="teal_primary">@color/jk_primary</color>
+    <color name="teal_dark">@color/jk_primary_dark</color>
+    <color name="teal_soft">@color/jk_text_secondary</color>
+    <color name="teal_light">@color/jk_primary_tint</color>
+    <color name="accent">@color/jk_st_ditinjau_bar</color>
+    <color name="background">@color/jk_bg</color>
+    <color name="surface">@color/jk_surface</color>
+    <color name="text_primary">@color/jk_text</color>
+    <color name="text_secondary">@color/jk_text_secondary</color>
+    <color name="divider">@color/jk_border</color>
     <color name="white">#FFFFFF</color>
 
-    <color name="status_pending">#FBB315</color>
-    <color name="status_approved">#2E9E5B</color>
-    <color name="status_rejected">#E5484D</color>
+    <color name="status_pending">@color/jk_st_ditinjau_bar</color>
+    <color name="status_approved">@color/jk_st_selesai_bar</color>
+    <color name="status_rejected">@color/jk_danger</color>
 </resources>

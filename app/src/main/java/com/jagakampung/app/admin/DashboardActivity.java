@@ -26,6 +26,7 @@ import com.jagakampung.app.LoginActivity;
 import com.jagakampung.app.NotifUtil;
 import com.jagakampung.app.NotifWatcher;
 import com.jagakampung.app.R;
+import com.jagakampung.app.StatusUi;
 import com.jagakampung.app.UpdateDialog;
 
 import java.util.LinkedHashMap;
@@ -64,6 +65,7 @@ public class DashboardActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_dashboard);
+        com.jagakampung.app.EdgeToEdge.padRoot(this, true);
 
         for (String k : KATEGORI) jumlahKategori.put(k.toLowerCase(Locale.ROOT), 0);
 
@@ -73,36 +75,17 @@ public class DashboardActivity extends Activity {
         tvMenunggu = findViewById(R.id.tvMenunggu);
         boxKategori = findViewById(R.id.boxKategori);
 
-        // Kartu utama berwarna teal
-        GradientDrawable bgBelum = new GradientDrawable();
-        bgBelum.setCornerRadius(dp(16));
-        bgBelum.setColor(TEAL);
-        findViewById(R.id.cardBelum).setBackground(bgBelum);
-
-        // Tombol Antrean Laporan: hijau penuh
+        // Tampilan kartu/tombol diatur style XML (JkTombol/JkTombolOutline/bg_card).
         Button btnLaporan = findViewById(R.id.btnLaporan);
-        GradientDrawable bgLaporan = new GradientDrawable();
-        bgLaporan.setCornerRadius(dp(14));
-        bgLaporan.setColor(TEAL);
-        btnLaporan.setBackground(bgLaporan);
         btnLaporan.setOnClickListener(v ->
                 startActivity(new Intent(this, DaftarLaporanActivity.class)));
 
-        // Tombol Verifikasi Akun: garis hijau
         Button btnVerifikasi = findViewById(R.id.btnVerifikasi);
-        GradientDrawable bgVerifikasi = new GradientDrawable();
-        bgVerifikasi.setCornerRadius(dp(14));
-        bgVerifikasi.setColor(Color.WHITE);
-        bgVerifikasi.setStroke(dp(1), TEAL);
-        btnVerifikasi.setBackground(bgVerifikasi);
-        btnVerifikasi.setTextColor(TEAL);
         btnVerifikasi.setOnClickListener(v ->
                 startActivity(new Intent(this, VerifikasiAkunActivity.class)));
 
-        // Tombol Keluar: putuskan login, lalu kembali ke layar Masuk
-        Button btnKeluar = findViewById(R.id.btnKeluar);
-        btnKeluar.setBackgroundColor(Color.TRANSPARENT);
-        btnKeluar.setTextColor(Color.parseColor("#E5484D"));
+        // Keluar: teks tenang (bukan tombol merah)
+        View btnKeluar = findViewById(R.id.btnKeluar);
         btnKeluar.setOnClickListener(v -> {
             CekNotifWorker.hentikan(this);
             FirebaseAuth.getInstance().signOut();
@@ -142,14 +125,15 @@ public class DashboardActivity extends Activity {
         pendengarLaporan = new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                int belumDitangani = 0;
                 int total = 0;
                 for (String k : jumlahKategori.keySet()) jumlahKategori.put(k, 0);
 
+                // Hitung per status: dipakai untuk angka utama + batang tersegmentasi
+                int[] perStatus = new int[StatusUi.SEMUA.length];
                 for (DataSnapshot anak : snapshot.getChildren()) {
                     total++;
-                    String status = teks(anak, "status", "dilaporkan");
-                    if ("dilaporkan".equalsIgnoreCase(status)) belumDitangani++;
+                    String status = StatusUi.kunci(teks(anak, "status", "dilaporkan"));
+                    perStatus[indexStatus(status)]++;
 
                     String kat = teks(anak, "kategori", "").toLowerCase(Locale.ROOT);
                     if (jumlahKategori.containsKey(kat)) {
@@ -157,8 +141,9 @@ public class DashboardActivity extends Activity {
                     }
                 }
 
-                tvBelum.setText(String.valueOf(belumDitangani));
+                tvBelum.setText(String.valueOf(perStatus[indexStatus(StatusUi.DILAPORKAN)]));
                 tvTotalLaporan.setText("dari " + total + " laporan masuk");
+                gambarBatangStatus(perStatus);
                 perbaruiBarisKategori();
             }
 
@@ -181,6 +166,9 @@ public class DashboardActivity extends Activity {
                 }
                 tvWarga.setText(String.valueOf(warga));
                 tvMenunggu.setText(String.valueOf(pending));
+                // Nol tidak boleh mencuri perhatian
+                tvMenunggu.setTextColor(getColor(pending > 0
+                        ? R.color.jk_primary : R.color.jk_text_muted));
             }
 
             @Override
@@ -190,6 +178,52 @@ public class DashboardActivity extends Activity {
             }
         };
         root.child("users").addValueEventListener(pendengarUsers);
+    }
+
+    private static int indexStatus(String kunci) {
+        for (int i = 0; i < StatusUi.SEMUA.length; i++) {
+            if (StatusUi.SEMUA[i].equals(kunci)) return i;
+        }
+        return 0;
+    }
+
+    /** Batang proporsi status: lebar segmen mengikuti jumlah, warna dari token. */
+    private void gambarBatangStatus(int[] perStatus) {
+        LinearLayout bar = findViewById(R.id.barStatus);
+        bar.removeAllViews();
+
+        int total = 0;
+        for (int n : perStatus) total += n;
+        if (total == 0) {
+            bar.setVisibility(View.GONE);
+            findViewById(R.id.tvLegenda).setVisibility(View.GONE);
+            return;
+        }
+        bar.setVisibility(View.VISIBLE);
+        findViewById(R.id.tvLegenda).setVisibility(View.VISIBLE);
+
+        for (int i = 0; i < perStatus.length; i++) {
+            if (perStatus[i] == 0) continue;
+            View segmen = new View(this);
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(0,
+                    ViewGroup.LayoutParams.MATCH_PARENT, perStatus[i]);
+            lp.setMarginEnd(i == perStatus.length - 1 ? 0 : dp(2));
+            segmen.setLayoutParams(lp);
+            GradientDrawable bg = new GradientDrawable();
+            bg.setCornerRadius(dp(4));
+            bg.setColor(getColor(StatusUi.warnaBar(StatusUi.SEMUA[i])));
+            segmen.setBackground(bg);
+            bar.addView(segmen);
+        }
+
+        StringBuilder legenda = new StringBuilder();
+        for (int i = 0; i < perStatus.length; i++) {
+            if (perStatus[i] == 0) continue;
+            if (legenda.length() > 0) legenda.append("   ·   ");
+            legenda.append(StatusUi.label(StatusUi.SEMUA[i]))
+                    .append(' ').append(perStatus[i]);
+        }
+        ((TextView) findViewById(R.id.tvLegenda)).setText(legenda.toString());
     }
 
     private String teks(DataSnapshot anak, String kunci, String cadangan) {
@@ -213,12 +247,13 @@ public class DashboardActivity extends Activity {
 
     private void buatBarisKategori() {
         boxKategori.removeAllViews();
+        int urutan = 0;
         for (String label : KATEGORI) {
             LinearLayout baris = new LinearLayout(this);
             baris.setOrientation(LinearLayout.VERTICAL);
             LinearLayout.LayoutParams lpBaris = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            if (baris.getChildCount() > 0) lpBaris.topMargin = dp(14);
+            if (urutan > 0) lpBaris.topMargin = dp(16);
             baris.setLayoutParams(lpBaris);
 
             LinearLayout atas = new LinearLayout(this);
@@ -227,14 +262,14 @@ public class DashboardActivity extends Activity {
             TextView nama = new TextView(this);
             nama.setText(label);
             nama.setTextSize(15);
-            nama.setTextColor(Color.parseColor("#444853"));
+            nama.setTextColor(getColor(R.color.jk_text));
             nama.setLayoutParams(new LinearLayout.LayoutParams(0,
                     ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
 
             TextView angka = new TextView(this);
             angka.setText("0");
             angka.setTextSize(15);
-            angka.setTextColor(TEAL);
+            angka.setTextColor(getColor(R.color.jk_text));
             angka.setTypeface(null, android.graphics.Typeface.BOLD);
 
             atas.addView(nama);
@@ -242,20 +277,20 @@ public class DashboardActivity extends Activity {
 
             LinearLayout jalur = new LinearLayout(this);
             LinearLayout.LayoutParams lpJalur = new LinearLayout.LayoutParams(
-                    ViewGroup.LayoutParams.MATCH_PARENT, dp(8));
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(6));
             lpJalur.topMargin = dp(6);
             jalur.setLayoutParams(lpJalur);
             GradientDrawable bgJalur = new GradientDrawable();
-            bgJalur.setCornerRadius(dp(4));
-            bgJalur.setColor(Color.parseColor("#D9EAE8"));
+            bgJalur.setCornerRadius(dp(3));
+            bgJalur.setColor(getColor(R.color.jk_surface_alt));
             jalur.setBackground(bgJalur);
 
             View isi = new View(this);
             isi.setLayoutParams(new LinearLayout.LayoutParams(0,
                     ViewGroup.LayoutParams.MATCH_PARENT, 1f));
             GradientDrawable bgIsi = new GradientDrawable();
-            bgIsi.setCornerRadius(dp(4));
-            bgIsi.setColor(TEAL);
+            bgIsi.setCornerRadius(dp(3));
+            bgIsi.setColor(getColor(R.color.jk_primary));
             isi.setBackground(bgIsi);
             jalur.addView(isi);
 
@@ -265,6 +300,7 @@ public class DashboardActivity extends Activity {
 
             // simpan referensi supaya bisa diperbarui
             baris.setTag(new View[]{angka, isi});
+            urutan++;
         }
         perbaruiBarisKategori();
     }

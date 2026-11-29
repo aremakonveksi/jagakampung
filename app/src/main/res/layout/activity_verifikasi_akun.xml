@@ -1,48 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Verifikasi akun warga: daftar kartu; saat kosong, satu empty state di tengah. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F4F7FC"
+    android:background="@color/jk_bg"
     android:orientation="vertical"
     android:paddingStart="20dp"
-    android:paddingTop="28dp"
+    android:paddingTop="8dp"
     android:paddingEnd="20dp">
 
     <TextView
+        android:id="@+id/tvKembali"
+        style="@style/JkTombolTeks"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:drawableStart="@drawable/ic_arrow_back"
+        android:drawablePadding="6dp"
+        android:drawableTint="@color/jk_primary"
+        android:gravity="center_vertical"
+        android:minWidth="0dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="12dp"
+        android:text="Kembali" />
+
+    <TextView
+        style="@style/JkJudul"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Verifikasi Akun"
-        android:textColor="#10766B"
-        android:textSize="28sp"
-        android:textStyle="bold" />
+        android:layout_marginTop="4dp"
+        android:text="Verifikasi akun" />
 
     <TextView
         android:id="@+id/tvJumlah"
+        style="@style/JkKeterangan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:layout_marginBottom="16dp"
-        android:textColor="#4E525D"
-        android:textSize="15sp" />
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="16dp" />
 
-    <TextView
-        android:id="@+id/tvKosong"
+    <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:padding="32dp"
-        android:text="Tidak ada akun yang menunggu verifikasi"
-        android:textColor="#4E525D"
-        android:textSize="14sp"
-        android:visibility="gone" />
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-    <ListView
-        android:id="@+id/listAkun"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:clipToPadding="false"
-        android:divider="@android:color/transparent"
-        android:dividerHeight="12dp"
-        android:paddingBottom="20dp"
-        android:scrollbars="none" />
+        <ListView
+            android:id="@+id/listAkun"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="10dp"
+            android:paddingBottom="20dp"
+            android:scrollbars="none" />
+
+        <LinearLayout
+            android:id="@+id/boxKosong"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingBottom="120dp"
+            android:visibility="gone">
+
+            <ImageView
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_akun_kosong" />
+
+            <TextView
+                style="@style/JkSeksi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:text="Tidak ada antrean" />
+
+            <TextView
+                android:id="@+id/tvKosong"
+                style="@style/JkKeterangan"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Pendaftar baru akan muncul di sini." />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnKeDashboard"
+                style="@style/JkTombolTeks"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_marginTop="12dp"
+                android:text="Kembali ke dashboard" />
+        </LinearLayout>
+    </FrameLayout>
 </LinearLayout>

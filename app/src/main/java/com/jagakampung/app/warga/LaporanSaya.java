@@ -37,6 +37,7 @@ public class LaporanSaya extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_warga_laporan_saya);
+        com.jagakampung.app.EdgeToEdge.padRoot(this, true);
 
         RecyclerView rv = findViewById(R.id.rvLaporan);
         tvKosong = findViewById(R.id.tvKosong);

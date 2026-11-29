@@ -1,19 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Laporan saya: daftar riwayat + satu aksi buat laporan. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/lp_bg"
-    android:fitsSystemWindows="true"
+    android:background="@color/jk_bg"
     android:orientation="vertical"
-    android:padding="24dp">
+    android:paddingStart="20dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="20dp">
 
     <TextView
-        style="@style/LpJudulHalaman"
-        android:text="Laporan Saya" />
+        style="@style/JkJudul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Laporan saya" />
 
     <TextView
-        style="@style/LpSubJudul"
-        android:layout_marginTop="8dp"
+        style="@style/JkKeterangan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
         android:layout_marginBottom="16dp"
         android:text="Riwayat dan status laporanmu" />
 
@@ -31,19 +37,23 @@
 
         <TextView
             android:id="@+id/tvKosong"
+            style="@style/JkKeterangan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:gravity="center"
+            android:padding="24dp"
             android:text="Belum ada laporan.\nTekan tombol di bawah untuk membuat laporan."
-            android:textColor="@color/lp_subtext"
-            android:textSize="15sp"
             android:visibility="gone" />
     </FrameLayout>
 
-    <androidx.appcompat.widget.AppCompatButton
+    <com.google.android.material.button.MaterialButton
         android:id="@+id/btnBuat"
-        style="@style/LpTombol"
+        style="@style/JkTombol"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
         android:layout_marginTop="12dp"
-        android:text="+  Buat laporan" />
+        android:layout_marginBottom="12dp"
+        android:stateListAnimator="@animator/tombol_pencet"
+        android:text="Buat laporan" />
 </LinearLayout>

@@ -2,8 +2,6 @@ package com.jagakampung.app.admin;
 
 import android.app.Activity;
 import android.content.Intent;
-import android.graphics.Color;
-import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -51,12 +49,15 @@ public class DaftarLaporanActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_daftar_laporan);
+        com.jagakampung.app.EdgeToEdge.padRoot(this, true);
 
         laporanRef = FirebaseDatabase.getInstance().getReference("laporan");
 
         ListView list = findViewById(R.id.listLaporan);
         adapter = new LaporanAdapter();
         list.setAdapter(adapter);
+
+        findViewById(R.id.tvKembali).setOnClickListener(v -> finish());
 
         buatFilter();
         terapkanFilter();
@@ -100,8 +101,14 @@ public class DaftarLaporanActivity extends Activity {
                     l.dibuatPada = (waktu instanceof Number) ? ((Number) waktu).longValue() : 0L;
                     semua.add(l);
                 }
-                // Terbaru di atas
-                Collections.sort(semua, (a, b) -> Long.compare(b.dibuatPada, a.dibuatPada));
+                // Antrean: dilaporkan dulu, lalu ditinjau/diproses, lalu selesai/ditolak.
+                // Di dalam kelompok yang sama, yang terbaru di atas.
+                Collections.sort(semua, (a, b) -> {
+                    int pa = prioritas(a.status);
+                    int pb = prioritas(b.status);
+                    if (pa != pb) return Integer.compare(pa, pb);
+                    return Long.compare(b.dibuatPada, a.dibuatPada);
+                });
                 sudahMemuat = true;
                 pesanError = null;
                 terapkanFilter();
@@ -136,6 +143,9 @@ public class DaftarLaporanActivity extends Activity {
             TextView chip = new TextView(this);
             chip.setTag(kode);
             chip.setTextSize(14);
+            chip.setGravity(android.view.Gravity.CENTER);
+            chip.setBackgroundResource(R.drawable.bg_chip);
+            chip.setTextColor(getColorStateList(R.color.jk_chip_text));
             chip.setPadding(dp(14), dp(8), dp(14), dp(8));
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                     ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
@@ -189,41 +199,29 @@ public class DaftarLaporanActivity extends Activity {
         for (int n = 0; n < chips.size(); n++) {
             TextView chip = chips.get(n);
             String kode = KODE_FILTER[n];
-            boolean aktif = kode.equals(filterAktif);
             chip.setText(LABEL_FILTER[n] + " (" + hitung(kode) + ")");
-            GradientDrawable g = new GradientDrawable();
-            g.setCornerRadius(dp(20));
-            if (aktif) {
-                g.setColor(Color.parseColor("#10766B"));
-                chip.setTextColor(Color.WHITE);
-            } else {
-                g.setColor(Color.WHITE);
-                g.setStroke(dp(1), Color.parseColor("#E8EDF3"));
-                chip.setTextColor(Color.parseColor("#4E525D"));
-            }
-            chip.setBackground(g);
+            chip.setSelected(kode.equals(filterAktif));
         }
+    }
+
+    /** 0 = butuh tindakan, 1 = sedang ditangani, 2 = arsip. */
+    private static int prioritas(String status) {
+        switch (com.jagakampung.app.StatusUi.kunci(status)) {
+            case com.jagakampung.app.StatusUi.DILAPORKAN: return 0;
+            case com.jagakampung.app.StatusUi.DITINJAU:
+            case com.jagakampung.app.StatusUi.DIPROSES: return 1;
+            default: return 2;
+        }
+    }
+
+    private static boolean selesaiAtauDitolak(String status) {
+        String k = com.jagakampung.app.StatusUi.kunci(status);
+        return com.jagakampung.app.StatusUi.SELESAI.equals(k)
+                || com.jagakampung.app.StatusUi.DITOLAK.equals(k);
     }
 
     private int dp(int nilai) {
         return Math.round(nilai * getResources().getDisplayMetrics().density);
-    }
-
-    // ===== WARNA & NAMA STATUS =====
-
-    // Warna status sesuai desain Rizal (colors.xml Gaya A)
-    private int warnaStatus(String status) {
-        switch (status) {
-            case "ditinjau":  return Color.parseColor("#F2B233");
-            case "diproses":  return Color.parseColor("#3B82F6");
-            case "selesai":   return Color.parseColor("#2E9E5B");
-            default:          return Color.parseColor("#9E9E9E"); // dilaporkan
-        }
-    }
-
-    // "ditinjau" -> "Ditinjau"
-    private String namaStatus(String status) {
-        return status.substring(0, 1).toUpperCase() + status.substring(1);
     }
 
     // Adapter: mengisi satu baris di daftar dengan satu laporan
@@ -239,18 +237,29 @@ public class DaftarLaporanActivity extends Activity {
                         .inflate(R.layout.item_laporan, parent, false);
             }
             Laporan l = tampil.get(position);
-            ((TextView) convertView.findViewById(R.id.tvJudul)).setText(l.judul);
+            TextView tvJudul = convertView.findViewById(R.id.tvJudul);
+            tvJudul.setText(l.judul);
+
+            // Sudah selesai/ditolak = arsip: turunkan bobot visualnya
+            boolean arsip = selesaiAtauDitolak(l.status);
+            tvJudul.setTextColor(getColor(arsip
+                    ? R.color.jk_text_secondary : R.color.jk_text));
+            tvJudul.setTypeface(null, arsip
+                    ? android.graphics.Typeface.NORMAL : android.graphics.Typeface.BOLD);
+
             ((TextView) convertView.findViewById(R.id.tvKategori))
-                    .setText(l.kategori + "  •  " + l.pelapor);
+                    .setText(com.jagakampung.app.warga.LaporanUtil.labelKategori(l.kategori)
+                            + "  ·  " + l.pelapor);
+            ((TextView) convertView.findViewById(R.id.tvWaktu))
+                    .setText(com.jagakampung.app.warga.LaporanUtil.formatTanggal(l.dibuatPada));
+
             TextView tvStatus = convertView.findViewById(R.id.tvStatus);
-            tvStatus.setText(namaStatus(l.status));
-            int warna = warnaStatus(l.status);
-            tvStatus.setTextColor(warna);
-            // Latar label = warna status versi pudar (alpha ~15%)
-            GradientDrawable chip = new GradientDrawable();
-            chip.setCornerRadius(8 * getResources().getDisplayMetrics().density);
-            chip.setColor(Color.argb(38, Color.red(warna), Color.green(warna), Color.blue(warna)));
-            tvStatus.setBackground(chip);
+            com.jagakampung.app.StatusUi.gayaiLabel(tvStatus, l.status, DaftarLaporanActivity.this);
+
+            View bar = convertView.findViewById(R.id.vBar);
+            bar.setBackgroundColor(getColor(arsip
+                    ? R.color.jk_border
+                    : com.jagakampung.app.StatusUi.warnaBar(l.status)));
             return convertView;
         }
     }

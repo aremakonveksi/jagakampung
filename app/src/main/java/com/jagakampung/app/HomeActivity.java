@@ -30,7 +30,7 @@ public class HomeActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_home);
-        EdgeToEdge.apply(this, R.id.root_home);
+        EdgeToEdge.padRoot(this, true);
 
         auth = FirebaseAuth.getInstance();
         usersRepository = new UsersRepository();
@@ -39,7 +39,7 @@ public class HomeActivity extends AppCompatActivity {
         tvSub = findViewById(R.id.tv_sub);
         tvBadge = findViewById(R.id.tv_badge);
         progress = findViewById(R.id.progress);
-        MaterialButton btnKeluar = findViewById(R.id.btn_keluar);
+        View btnKeluar = findViewById(R.id.btn_keluar);
         MaterialButton btnBuatLaporan = findViewById(R.id.btn_buat_laporan);
         MaterialButton btnLaporanSaya = findViewById(R.id.btn_laporan_saya);
         MaterialButton btnUpdate = findViewById(R.id.btn_update);
@@ -78,6 +78,14 @@ public class HomeActivity extends AppCompatActivity {
     }
 
     @Override
+    protected void onResume() {
+        super.onResume();
+        // Status bisa berubah dari sisi admin; muat ulang tanpa perlu restart
+        FirebaseUser user = auth.getCurrentUser();
+        if (user != null) muatProfil(user.getUid());
+    }
+
+    @Override
     protected void onDestroy() {
         if (notifWarga != null) notifWarga.lepas();
         super.onDestroy();
@@ -107,7 +115,7 @@ public class HomeActivity extends AppCompatActivity {
         if (profil.sudahDisetujui()) {
             tvBadge.setText(R.string.status_approved);
             tvBadge.setBackgroundResource(R.drawable.bg_badge_hijau);
-            tvSub.setText(R.string.sub_home);
+            tvSub.setText(R.string.akun_aktif);
         } else if (profil.ditolak()) {
             tvBadge.setText(R.string.status_rejected);
             tvBadge.setBackgroundResource(R.drawable.bg_badge_merah);
