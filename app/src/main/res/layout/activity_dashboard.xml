@@ -94,7 +94,8 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Perlu ditangani" />
+                    android:text="Perlu ditangani"
+                    android:textSize="15sp" />
 
                 <ImageView
                     android:id="@+id/ivWarningBelum"
@@ -117,7 +118,8 @@
                 android:id="@+id/tvTotalLaporan"
                 style="@style/JkKeterangan"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content" />
+                android:layout_height="wrap_content"
+                android:textSize="14sp" />
 
             <LinearLayout
                 android:id="@+id/barStatus"
@@ -131,7 +133,8 @@
                 style="@style/JkLabel"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp" />
+                android:layout_marginTop="8dp"
+                android:textSize="13sp" />
         </LinearLayout>
 
         <!-- 3. Aksi utama -->
@@ -182,7 +185,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Terdaftar" />
+                    android:text="Terdaftar"
+                    android:textSize="14sp" />
             </LinearLayout>
 
             <View
@@ -226,7 +230,8 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="Menunggu verifikasi" />
+                    android:text="Menunggu verifikasi"
+                    android:textSize="14sp" />
             </LinearLayout>
         </LinearLayout>
 
