@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Daftar lengkap akun warga untuk admin. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/jk_bg"
+    android:orientation="vertical"
+    android:paddingStart="20dp"
+    android:paddingTop="8dp"
+    android:paddingEnd="20dp">
+
+    <TextView
+        android:id="@+id/tvKembali"
+        style="@style/JkTombolTeks"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:drawableStart="@drawable/ic_arrow_back"
+        android:drawablePadding="6dp"
+        android:drawableTint="@color/jk_primary"
+        android:gravity="center_vertical"
+        android:minWidth="0dp"
+        android:paddingStart="0dp"
+        android:paddingEnd="12dp"
+        android:text="Kembali" />
+
+    <TextView
+        style="@style/JkJudul"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:text="Akun warga" />
+
+    <TextView
+        android:id="@+id/tvJumlah"
+        style="@style/JkKeterangan"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:layout_marginBottom="16dp" />
+
+    <ListView
+        android:id="@+id/listAkun"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"
+        android:paddingBottom="20dp"
+        android:scrollbars="none" />
+</LinearLayout>

@@ -87,6 +87,10 @@ public class DashboardActivity extends Activity {
         btnVerifikasi.setOnClickListener(v ->
                 startActivity(new Intent(this, VerifikasiAkunActivity.class)));
 
+        Button btnCekAkun = findViewById(R.id.btnCekAkun);
+        btnCekAkun.setOnClickListener(v ->
+                startActivity(new Intent(this, CekAkunActivity.class)));
+
         // Keluar: teks tenang (bukan tombol merah)
         View btnKeluar = findViewById(R.id.btnKeluar);
         btnKeluar.setOnClickListener(v -> {

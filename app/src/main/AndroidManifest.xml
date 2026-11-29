@@ -33,6 +33,7 @@
         <activity android:name=".admin.DaftarLaporanActivity" android:exported="false" />
         <activity android:name=".admin.DetailLaporanActivity" android:exported="false" />
         <activity android:name=".admin.VerifikasiAkunActivity" android:exported="false" />
+        <activity android:name=".admin.CekAkunActivity" android:exported="false" />
 
         <activity android:name=".warga.LaporanForm" android:exported="false" />
         <activity android:name=".warga.LaporanSaya" android:exported="false" />

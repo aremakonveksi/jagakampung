@@ -240,6 +240,17 @@
             android:stateListAnimator="@animator/tombol_pencet"
             android:text="Verifikasi akun warga" />
 
+        <!-- Aksi: daftar lengkap akun warga -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnCekAkun"
+            style="@style/JkTombolOutline"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:layout_marginTop="10dp"
+            android:minHeight="0dp"
+            android:stateListAnimator="@animator/tombol_pencet"
+            android:text="Cek akun warga" />
+
         <!-- 6. Zona kategori -->
         <TextView
             style="@style/JkSeksi"

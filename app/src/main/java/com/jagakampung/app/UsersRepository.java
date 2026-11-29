@@ -35,13 +35,21 @@ public class UsersRepository {
         public String peran;
         public String status;
         public String alasanTolak;
+        public String lokasi;
+        public Boolean aktif;
+        public long dibuatPada;
 
+        /** Aktif = status approved dan tidak dinonaktifkan admin. */
         public boolean sudahDisetujui() {
-            return STATUS_APPROVED.equals(status);
+            return STATUS_APPROVED.equals(status) && (aktif == null || aktif);
         }
 
         public boolean ditolak() {
             return STATUS_REJECTED.equals(status);
+        }
+
+        public boolean dinonaktifkan() {
+            return aktif != null && !aktif;
         }
     }
 
@@ -52,7 +60,7 @@ public class UsersRepository {
     }
 
     public void simpanProfilBaru(String uid, String nama, String email, String rt, String rw,
-                                 HasilCallback callback) {
+                                 String lokasi, HasilCallback callback) {
         Map<String, Object> data = new HashMap<>();
         data.put("nama", nama);
         data.put("email", email);
@@ -60,7 +68,9 @@ public class UsersRepository {
         data.put("rw", rw);
         data.put("peran", PERAN_WARGA);
         data.put("status", STATUS_PENDING);
+        data.put("aktif", true);
         data.put("dibuatPada", ServerValue.TIMESTAMP);
+        if (lokasi != null && !lokasi.isEmpty()) data.put("lokasi", lokasi);
 
         usersRef.child(uid).setValue(data)
                 .addOnCompleteListener(task -> {

@@ -26,8 +26,8 @@ android {
         targetSdk = 37
         // ATURAN VERSI (permintaan user): versionName wajib 3 digit, mis. 3.0.1 lalu 3.0.2.
         // Jangan lompat nomor. versionCode bilangan bulat, naik 1 setiap build/rilis.
-        versionCode = 21
-        versionName = "3.0"
+        versionCode = 22
+        versionName = "3.0.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

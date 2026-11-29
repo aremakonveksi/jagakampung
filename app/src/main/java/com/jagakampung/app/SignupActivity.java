@@ -1,6 +1,9 @@
 package com.jagakampung.app;
 
+import android.Manifest;
 import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.location.Location;
 import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextUtils;
@@ -12,11 +15,16 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 
+import com.google.android.gms.location.FusedLocationProviderClient;
+import com.google.android.gms.location.LocationServices;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
+
+import java.util.Locale;
 
 public class SignupActivity extends AppCompatActivity {
 
@@ -32,6 +40,11 @@ public class SignupActivity extends AppCompatActivity {
     private MaterialButton btnDaftar;
     private ProgressBar progress;
 
+    private static final int MINTA_LOKASI = 41;
+    private FusedLocationProviderClient lokasiClient;
+    /** Lokasi pembuatan akun, dikirim ke admin di halaman Cek Akun Warga. */
+    private String lokasiTeks = "";
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -40,6 +53,7 @@ public class SignupActivity extends AppCompatActivity {
 
         auth = FirebaseAuth.getInstance();
         usersRepository = new UsersRepository();
+        lokasiClient = LocationServices.getFusedLocationProviderClient(this);
 
         etNama = findViewById(R.id.et_nama);
         etEmail = findViewById(R.id.et_email);
@@ -120,6 +134,53 @@ public class SignupActivity extends AppCompatActivity {
         }
 
         setSibuk(true);
+        mintaIzinLokasi(email, sandi, nama, rt, rw);
+    }
+
+    // ===== Lokasi pembuatan akun =====
+
+    private void mintaIzinLokasi(String email, String sandi, String nama, String rt, String rw) {
+        boolean izin = ContextCompat.checkSelfPermission(this,
+                Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED;
+        if (izin) {
+            ambilLokasi(email, sandi, nama, rt, rw);
+            return;
+        }
+        requestPermissions(new String[]{
+                Manifest.permission.ACCESS_FINE_LOCATION,
+                Manifest.permission.ACCESS_COARSE_LOCATION}, MINTA_LOKASI);
+        // Hasil izin ditangani di onRequestPermissionsResult
+        daftarTertunda = new Object[]{email, sandi, nama, rt, rw};
+    }
+
+    private Object[] daftarTertunda;
+
+    @Override
+    public void onRequestPermissionsResult(int kode, String[] izin, int[] hasil) {
+        super.onRequestPermissionsResult(kode, izin, hasil);
+        if (kode != MINTA_LOKASI) return;
+        Object[] d = daftarTertunda;
+        daftarTertunda = null;
+        if (d == null) return;
+        boolean diberi = hasil.length > 0 && hasil[0] == PackageManager.PERMISSION_GRANTED;
+        if (diberi) {
+            ambilLokasi((String) d[0], (String) d[1], (String) d[2], (String) d[3], (String) d[4]);
+        } else {
+            lokasiTeks = "Tidak diizinkan";
+            buatAkun((String) d[0], (String) d[1], (String) d[2], (String) d[3], (String) d[4]);
+        }
+    }
+
+    private void ambilLokasi(String email, String sandi, String nama, String rt, String rw) {
+        lokasiClient.getLastLocation().addOnCompleteListener(task -> {
+            Location l = task.isSuccessful() ? task.getResult() : null;
+            lokasiTeks = l == null ? "Tidak diketahui"
+                    : String.format(Locale.ROOT, "%.5f, %.5f", l.getLatitude(), l.getLongitude());
+            buatAkun(email, sandi, nama, rt, rw);
+        });
+    }
+
+    private void buatAkun(String email, String sandi, String nama, String rt, String rw) {
         auth.createUserWithEmailAndPassword(email, sandi)
                 .addOnCompleteListener(this, task -> {
                     if (!task.isSuccessful()) {
@@ -141,7 +202,7 @@ public class SignupActivity extends AppCompatActivity {
     }
 
     private void simpanProfil(String uid, String nama, String email, String rt, String rw) {
-        usersRepository.simpanProfilBaru(uid, nama, email, rt, rw, (berhasil, pesan) -> {
+        usersRepository.simpanProfilBaru(uid, nama, email, rt, rw, lokasiTeks, (berhasil, pesan) -> {
             setSibuk(false);
             if (!berhasil) {
                 Toast.makeText(this, pesan, Toast.LENGTH_LONG).show();

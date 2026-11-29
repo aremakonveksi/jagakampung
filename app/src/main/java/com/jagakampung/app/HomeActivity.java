@@ -117,6 +117,13 @@ public class HomeActivity extends AppCompatActivity {
         View kartuMenu = findViewById(R.id.kartu_menu);
         kartuMenu.setVisibility(profil.sudahDisetujui() ? View.VISIBLE : View.GONE);
 
+        if (profil.dinonaktifkan()) {
+            tvBadge.setText("Dinonaktifkan");
+            tvBadge.setBackgroundResource(R.drawable.bg_badge_merah);
+            tvSub.setText("Akun kamu dinonaktifkan oleh admin. Hubungi admin RT/RW untuk mengaktifkan kembali.");
+            kartuMenu.setVisibility(View.GONE);
+            return;
+        }
         if (profil.sudahDisetujui()) {
             tvBadge.setText(R.string.status_approved);
             tvBadge.setBackgroundResource(R.drawable.bg_badge_hijau);
