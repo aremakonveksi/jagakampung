@@ -79,11 +79,13 @@
             android:layout_height="wrap_content" />
 
         <TextView
-            style="@style/JkKeterangan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="@string/sub_home" />
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/sub_home"
+            android:textColor="@color/jk_text_secondary"
+            android:textSize="16sp" />
     </LinearLayout>
 
     <!-- Status akun -->
