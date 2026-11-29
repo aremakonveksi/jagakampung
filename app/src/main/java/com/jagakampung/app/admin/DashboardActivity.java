@@ -152,6 +152,9 @@ public class DashboardActivity extends Activity {
                 tvBelum.setText(String.valueOf(perluDitangani));
                 findViewById(R.id.ivWarningBelum).setVisibility(
                         perluDitangani > 0 ? View.VISIBLE : View.GONE);
+                // Nol tidak perlu berteriak merah
+                tvBelum.setTextColor(getColor(perluDitangani > 0
+                        ? R.color.jk_danger : R.color.jk_text_muted));
                 tvTotalLaporan.setText("dari " + total + " laporan masuk");
                 gambarBatangStatus(perStatus);
                 perbaruiBarisKategori();

@@ -98,8 +98,8 @@
 
                 <ImageView
                     android:id="@+id/ivWarningBelum"
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
                     android:contentDescription="Ada laporan yang perlu ditangani"
                     android:src="@drawable/ic_peringatan"
                     android:visibility="gone" />
@@ -110,7 +110,8 @@
                 style="@style/JkAngka"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp" />
+                android:layout_marginTop="2dp"
+                android:textColor="@color/jk_danger" />
 
             <TextView
                 android:id="@+id/tvTotalLaporan"
@@ -211,8 +212,8 @@
 
                     <ImageView
                         android:id="@+id/ivWarningMenunggu"
-                        android:layout_width="18dp"
-                        android:layout_height="18dp"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
                         android:layout_marginStart="6dp"
                         android:contentDescription="Ada akun menunggu verifikasi"
                         android:src="@drawable/ic_peringatan"
