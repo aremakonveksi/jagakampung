@@ -58,6 +58,9 @@ public class DashboardActivity extends Activity {
     private ValueEventListener pendengarUsers;
     private NotifWatcher.Pasangan notifAdmin;
 
+    /** True sejak tombol Keluar ditekan: error izin setelah signOut bukan masalah nyata. */
+    private boolean sedangKeluar = false;
+
     private LinearLayout boxKategori;
     private TextView tvBelum, tvTotalLaporan, tvWarga, tvMenunggu;
 
@@ -87,6 +90,10 @@ public class DashboardActivity extends Activity {
         // Keluar: teks tenang (bukan tombol merah)
         View btnKeluar = findViewById(R.id.btnKeluar);
         btnKeluar.setOnClickListener(v -> {
+            // Lepas pendengar sebelum sesi dicabut, supaya Firebase tidak
+            // melaporkan "permission denied" sebagai kegagalan memuat data.
+            sedangKeluar = true;
+            lepasPendengar();
             CekNotifWorker.hentikan(this);
             FirebaseAuth.getInstance().signOut();
             Intent masuk = new Intent(this, LoginActivity.class);
@@ -149,6 +156,7 @@ public class DashboardActivity extends Activity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
+                if (sedangKeluar || isFinishing()) return;
                 Toast.makeText(DashboardActivity.this,
                         "Gagal memuat laporan: " + error.getMessage(), Toast.LENGTH_LONG).show();
             }
@@ -173,6 +181,7 @@ public class DashboardActivity extends Activity {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
+                if (sedangKeluar || isFinishing()) return;
                 Toast.makeText(DashboardActivity.this,
                         "Gagal memuat warga: " + error.getMessage(), Toast.LENGTH_LONG).show();
             }
@@ -231,13 +240,22 @@ public class DashboardActivity extends Activity {
         return v == null ? cadangan : String.valueOf(v);
     }
 
+    private void lepasPendengar() {
+        if (root == null) return;
+        if (pendengarLaporan != null) {
+            root.child("laporan").removeEventListener(pendengarLaporan);
+            pendengarLaporan = null;
+        }
+        if (pendengarUsers != null) {
+            root.child("users").removeEventListener(pendengarUsers);
+            pendengarUsers = null;
+        }
+    }
+
     @Override
     protected void onDestroy() {
         if (notifAdmin != null) notifAdmin.lepas();
-        if (root != null) {
-            if (pendengarLaporan != null) root.child("laporan").removeEventListener(pendengarLaporan);
-            if (pendengarUsers != null) root.child("users").removeEventListener(pendengarUsers);
-        }
+        lepasPendengar();
         super.onDestroy();
     }
 
