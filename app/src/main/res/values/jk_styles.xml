@@ -32,9 +32,9 @@
     </style>
 
     <style name="JkVersi">
-        <item name="android:textSize">14sp</item>
+        <item name="android:textSize">18sp</item>
         <item name="android:fontFamily">sans-serif-medium</item>
-        <item name="android:textColor">@color/jk_text_secondary</item>
+        <item name="android:textColor">@color/jk_text</item>
     </style>
 
     <style name="JkBadge">
