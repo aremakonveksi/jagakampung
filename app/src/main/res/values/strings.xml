@@ -19,6 +19,10 @@
     <string name="judul_daftar">Buat akun warga</string>
     <string name="sub_daftar">Isi data diri kamu. Akun aktif setelah diverifikasi admin.</string>
     <string name="email_tidak_valid">Format email tidak valid</string>
+    <string name="nama_email">Nama email</string>
+    <string name="email_domain">@jagakampung.com</string>
+    <string name="nama_email_salah">Harap isi nama untuk email yang benar (huruf, angka, titik, atau garis bawah — tanpa @)</string>
+    <string name="nama_email_min">Nama email minimal 3 karakter</string>
     <string name="sandi_min_enam">Kata sandi minimal 6 karakter</string>
     <string name="nama_min_tiga">Nama minimal 3 karakter</string>
     <string name="rt_wajib">RT wajib diisi</string>

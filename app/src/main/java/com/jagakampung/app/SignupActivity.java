@@ -2,9 +2,11 @@ package com.jagakampung.app;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
 import android.text.TextUtils;
-import android.util.Patterns;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.EditText;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -21,7 +23,9 @@ public class SignupActivity extends AppCompatActivity {
     private FirebaseAuth auth;
     private UsersRepository usersRepository;
     private TextInputEditText etNama;
-    private TextInputEditText etEmail;
+    private EditText etEmail;
+    private View boxEmail;
+    private TextView tvErrorEmail;
     private TextInputEditText etRt;
     private TextInputEditText etRw;
     private TextInputEditText etSandi;
@@ -39,12 +43,34 @@ public class SignupActivity extends AppCompatActivity {
 
         etNama = findViewById(R.id.et_nama);
         etEmail = findViewById(R.id.et_email);
+        boxEmail = findViewById(R.id.box_email);
+        tvErrorEmail = findViewById(R.id.tv_error_email);
         etRt = findViewById(R.id.et_rt);
         etRw = findViewById(R.id.et_rw);
         etSandi = findViewById(R.id.et_sandi);
         btnDaftar = findViewById(R.id.btn_daftar);
         progress = findViewById(R.id.progress);
         TextView tvKeMasuk = findViewById(R.id.tv_ke_masuk);
+
+        etEmail.setOnFocusChangeListener((v, fokus) -> {
+            if (fokus) {
+                sembunyikanErrorEmail();
+                boxEmail.setBackgroundResource(R.drawable.bg_input_fokus);
+            } else {
+                boxEmail.setBackgroundResource(R.drawable.bg_input);
+            }
+        });
+        etEmail.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) { }
+            @Override public void afterTextChanged(Editable s) {
+                if (s.toString().contains("@")) {
+                    tampilkanErrorEmail(getString(R.string.nama_email_salah));
+                } else {
+                    sembunyikanErrorEmail();
+                }
+            }
+        });
 
         btnDaftar.setOnClickListener(v -> cobaDaftar());
         tvKeMasuk.setOnClickListener(v -> {
@@ -55,7 +81,7 @@ public class SignupActivity extends AppCompatActivity {
 
     private void cobaDaftar() {
         String nama = teks(etNama);
-        String email = teks(etEmail);
+        String namaEmail = teks(etEmail);
         String rt = teks(etRt);
         String rw = teks(etRw);
         String sandi = teks(etSandi);
@@ -65,11 +91,18 @@ public class SignupActivity extends AppCompatActivity {
             etNama.requestFocus();
             return;
         }
-        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
-            etEmail.setError(getString(R.string.email_tidak_valid));
+        if (namaEmail.isEmpty()) {
+            tampilkanErrorEmail(getString(R.string.nama_email_min));
             etEmail.requestFocus();
             return;
         }
+        if (!EmailJaga.namaValid(namaEmail)) {
+            // Termasuk bila pengguna menulis "@" sendiri: aplikasi menolak, bukan menebak
+            tampilkanErrorEmail(getString(R.string.nama_email_salah));
+            etEmail.requestFocus();
+            return;
+        }
+        String email = EmailJaga.lengkapi(namaEmail);
         if (TextUtils.isEmpty(rt)) {
             etRt.setError(getString(R.string.rt_wajib));
             etRt.requestFocus();
@@ -120,7 +153,18 @@ public class SignupActivity extends AppCompatActivity {
         });
     }
 
-    private String teks(TextInputEditText input) {
+    private void tampilkanErrorEmail(String pesan) {
+        tvErrorEmail.setText(pesan);
+        tvErrorEmail.setVisibility(View.VISIBLE);
+        boxEmail.setBackgroundResource(R.drawable.bg_input_error);
+    }
+
+    private void sembunyikanErrorEmail() {
+        tvErrorEmail.setVisibility(View.GONE);
+        boxEmail.setBackgroundResource(R.drawable.bg_input);
+    }
+
+    private String teks(EditText input) {
         return input.getText() == null ? "" : input.getText().toString().trim();
     }
 

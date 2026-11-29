@@ -55,7 +55,10 @@ public class LoginActivity extends AppCompatActivity {
     }
 
     private void cobaMasuk() {
-        String email = etEmail.getText() == null ? "" : etEmail.getText().toString().trim();
+        // Warga cukup menulis nama email; domain Jaga Kampung ditambahkan otomatis.
+        // Email lengkap (mis. akun lama berdomain lain) tetap dipakai apa adanya.
+        String email = EmailJaga.lengkapi(
+                etEmail.getText() == null ? "" : etEmail.getText().toString());
         String sandi = etSandi.getText() == null ? "" : etSandi.getText().toString();
 
         if (TextUtils.isEmpty(email) || !Patterns.EMAIL_ADDRESS.matcher(email).matches()) {

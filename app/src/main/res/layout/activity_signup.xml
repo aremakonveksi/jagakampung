@@ -47,22 +47,49 @@
                 android:textColorHint="@color/jk_text_muted" />
         </com.google.android.material.textfield.TextInputLayout>
 
-        <com.google.android.material.textfield.TextInputLayout
-            style="@style/JkInput"
+        <!-- Nama email saja; domain ditambahkan aplikasi (tetap terlihat di dalam kotak) -->
+        <LinearLayout
+            android:id="@+id/box_email"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_input"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp">
+
+            <EditText
+                android:id="@+id/et_email"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/nama_email"
+                android:inputType="textEmailAddress|textNoSuggestions"
+                android:maxLength="30"
+                android:maxLines="1"
+                android:paddingEnd="4dp"
+                android:textColor="@color/jk_text"
+                android:textColorHint="@color/jk_text_muted"
+                android:textSize="15sp" />
+
+            <TextView
+                style="@style/JkIsi"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/email_domain"
+                android:textColor="@color/jk_text_secondary" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_error_email"
+            style="@style/JkKeterangan"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:hint="@string/email">
-
-            <com.google.android.material.textfield.TextInputEditText
-                android:id="@+id/et_email"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:inputType="textEmailAddress"
-                android:maxLines="1"
-                android:textColor="@color/jk_text"
-                android:textColorHint="@color/jk_text_muted" />
-        </com.google.android.material.textfield.TextInputLayout>
+            android:layout_marginTop="6dp"
+            android:textColor="@color/jk_danger"
+            android:visibility="gone" />
 
         <LinearLayout
             android:layout_width="match_parent"
