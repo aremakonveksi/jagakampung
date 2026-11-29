@@ -15,10 +15,10 @@
     <!-- Ripple netral untuk permukaan terang (8% tinta) -->
     <color name="jk_ripple">#141B2430</color>
 
-    <!-- "Dilaporkan" = belum disentuh: lencana solid gelap, paling menonjol -->
+    <!-- "Dilaporkan" = belum disentuh: lencana solid merah, paling menonjol -->
     <color name="jk_st_dilaporkan_fg">#FFFFFF</color>
-    <color name="jk_st_dilaporkan_bg">#1B2430</color>
-    <color name="jk_st_dilaporkan_bar">#1B2430</color>
+    <color name="jk_st_dilaporkan_bg">#D92D20</color>
+    <color name="jk_st_dilaporkan_bar">#D92D20</color>
     <color name="jk_st_ditinjau_fg">#7A4B00</color>
     <color name="jk_st_ditinjau_bg">#FDF0D5</color>
     <color name="jk_st_ditinjau_bar">#B7791F</color>
@@ -30,5 +30,5 @@
     <color name="jk_st_selesai_bar">#1E8449</color>
     <color name="jk_st_ditolak_fg">#A32424</color>
     <color name="jk_st_ditolak_bg">#FBE4E4</color>
-    <color name="jk_st_ditolak_bar">#B42318</color>
+    <color name="jk_st_ditolak_bar">#8C1D18</color>
 </resources>

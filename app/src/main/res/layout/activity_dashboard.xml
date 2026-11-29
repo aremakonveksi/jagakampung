@@ -83,11 +83,27 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <TextView
-                style="@style/JkKeterangan"
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="Perlu ditangani" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/JkKeterangan"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Perlu ditangani" />
+
+                <ImageView
+                    android:id="@+id/ivWarningBelum"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="Ada laporan yang perlu ditangani"
+                    android:src="@drawable/ic_peringatan"
+                    android:visibility="gone" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/tvBelum"
@@ -180,12 +196,28 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp">
 
-                <TextView
-                    android:id="@+id/tvMenunggu"
-                    style="@style/JkJudul"
+                <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:textColor="@color/jk_text_muted" />
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvMenunggu"
+                        style="@style/JkJudul"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/jk_text_muted" />
+
+                    <ImageView
+                        android:id="@+id/ivWarningMenunggu"
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_marginStart="6dp"
+                        android:contentDescription="Ada akun menunggu verifikasi"
+                        android:src="@drawable/ic_peringatan"
+                        android:visibility="gone" />
+                </LinearLayout>
 
                 <TextView
                     style="@style/JkLabel"

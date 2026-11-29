@@ -148,7 +148,10 @@ public class DashboardActivity extends Activity {
                     }
                 }
 
-                tvBelum.setText(String.valueOf(perStatus[indexStatus(StatusUi.DILAPORKAN)]));
+                int perluDitangani = perStatus[indexStatus(StatusUi.DILAPORKAN)];
+                tvBelum.setText(String.valueOf(perluDitangani));
+                findViewById(R.id.ivWarningBelum).setVisibility(
+                        perluDitangani > 0 ? View.VISIBLE : View.GONE);
                 tvTotalLaporan.setText("dari " + total + " laporan masuk");
                 gambarBatangStatus(perStatus);
                 perbaruiBarisKategori();
@@ -177,6 +180,8 @@ public class DashboardActivity extends Activity {
                 // Nol tidak boleh mencuri perhatian
                 tvMenunggu.setTextColor(getColor(pending > 0
                         ? R.color.jk_primary : R.color.jk_text_muted));
+                findViewById(R.id.ivWarningMenunggu).setVisibility(
+                        pending > 0 ? View.VISIBLE : View.GONE);
             }
 
             @Override
