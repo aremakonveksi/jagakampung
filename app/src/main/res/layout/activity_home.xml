@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Beranda warga.
-  Urutan: sapaan + Keluar, versi + Cek Update (atas kiri), status akun,
-  lalu menu laporan yang hanya muncul setelah akun disetujui admin.
+  Baris 1: versi (kiri) + Cek Update (kanan).
+  Baris 2: sapaan + Keluar.
+  Lalu status akun, dan menu laporan yang hanya muncul setelah disetujui admin.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -12,6 +13,36 @@
     android:background="@color/jk_bg"
     android:orientation="vertical">
 
+    <!-- Baris 1: versi + Cek Update -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="24dp"
+        android:paddingTop="8dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            android:id="@+id/tv_versi"
+            style="@style/JkVersi"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_update"
+            style="@style/JkTombolCekUpdate"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="14dp"
+            android:stateListAnimator="@animator/tombol_pencet"
+            android:text="@string/tombol_update"
+            app:icon="@drawable/ic_update" />
+    </LinearLayout>
+
+    <!-- Baris 2: sapaan + Keluar -->
     <LinearLayout
         android:id="@+id/header_home"
         android:layout_width="match_parent"
@@ -19,9 +50,9 @@
         android:gravity="center_vertical"
         android:orientation="horizontal"
         android:paddingStart="24dp"
-        android:paddingTop="8dp"
+        android:paddingTop="10dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="4dp">
+        android:paddingBottom="14dp">
 
         <LinearLayout
             android:layout_width="0dp"
@@ -56,35 +87,6 @@
             android:text="@string/logout"
             android:textSize="14sp"
             app:icon="@drawable/ic_keluar" />
-    </LinearLayout>
-
-    <!-- Versi di kiri atas + tombol Cek Update berikon -->
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="24dp"
-        android:paddingEnd="16dp"
-        android:paddingBottom="12dp">
-
-        <TextView
-            android:id="@+id/tv_versi"
-            style="@style/JkVersi"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1" />
-
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btn_update"
-            style="@style/JkTombolCekUpdate"
-            android:layout_width="wrap_content"
-            android:layout_height="38dp"
-            android:paddingStart="12dp"
-            android:paddingEnd="14dp"
-            android:stateListAnimator="@animator/tombol_pencet"
-            android:text="@string/tombol_update"
-            app:icon="@drawable/ic_update" />
     </LinearLayout>
 
     <!-- Status akun -->

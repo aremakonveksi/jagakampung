@@ -20,10 +20,38 @@
         android:paddingEnd="24dp"
         android:paddingBottom="24dp">
 
+        <!-- Versi di kiri atas + tombol Cek Update berikon -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="8dp">
+
+            <TextView
+                android:id="@+id/tvVersi"
+                style="@style/JkVersi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnUpdate"
+                style="@style/JkTombolCekUpdate"
+                android:layout_width="wrap_content"
+                android:layout_height="38dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="14dp"
+                android:stateListAnimator="@animator/tombol_pencet"
+                android:text="@string/tombol_update"
+                app:icon="@drawable/ic_update" />
+        </LinearLayout>
+
         <!-- 1. Header -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
+            android:layout_height="wrap_content"
+            android:paddingTop="10dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -47,33 +75,6 @@
                 android:text="@string/logout"
                 android:textSize="14sp"
                 app:icon="@drawable/ic_keluar" />
-        </LinearLayout>
-
-        <!-- Versi di kiri atas + tombol Cek Update berikon -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/tvVersi"
-                style="@style/JkVersi"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnUpdate"
-                style="@style/JkTombolCekUpdate"
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:paddingStart="12dp"
-                android:paddingEnd="14dp"
-                android:stateListAnimator="@animator/tombol_pencet"
-                android:text="@string/tombol_update"
-                app:icon="@drawable/ic_update" />
         </LinearLayout>
 
         <!-- 2. Zona perlu tindakan -->
