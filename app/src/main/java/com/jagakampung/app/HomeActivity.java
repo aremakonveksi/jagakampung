@@ -131,7 +131,7 @@ public class HomeActivity extends AppCompatActivity {
         } else {
             tvBadge.setText(R.string.status_pending);
             tvBadge.setBackgroundResource(R.drawable.bg_badge_kuning);
-            tvSub.setText(R.string.akun_menunggu);
+            tvSub.setText(R.string.akun_pending_info);
         }
     }
 

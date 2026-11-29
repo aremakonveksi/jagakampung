@@ -38,6 +38,7 @@
     <string name="status_approved">Terverifikasi</string>
     <string name="status_rejected">Ditolak</string>
     <string name="akun_aktif">Akun kamu aktif. Kirim laporan kapan saja.</string>
+    <string name="akun_pending_info">Data kamu sudah masuk. Admin RT/RW akan memeriksa, dan halaman ini berubah otomatis setelah akun aktif.</string>
     <string name="akun_menunggu">Akun kamu sedang menunggu verifikasi admin RT/RW.</string>
     <string name="akun_ditolak">Pendaftaran akun kamu ditolak.</string>
     <string name="akun_ditolak_alasan">Pendaftaran ditolak: %1$s</string>
@@ -52,7 +53,7 @@
     <string name="notif_status_berubah">Status laporan kamu berubah</string>
 
     <!-- Update dalam aplikasi -->
-    <string name="tombol_update">Periksa pembaruan</string>
+    <string name="tombol_update">Cek Update</string>
     <string name="versi_terpasang">v%1$s</string>
     <string name="judul_update_tersedia">Update tersedia</string>
     <string name="pesan_update_tersedia">Versi baru %1$s sudah tersedia.\n\n%2$s\n\nUnduh sekarang?</string>
