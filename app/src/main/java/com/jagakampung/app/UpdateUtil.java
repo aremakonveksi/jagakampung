@@ -37,6 +37,10 @@ public final class UpdateUtil {
     public static final String URL_VERSION =
             "https://raw.githubusercontent.com/aremakonveksi/jagakampung/main/version.json";
 
+    /** Cadangan bila raw.githubusercontent menolak (rate limit / gangguan). */
+    public static final String URL_VERSION_CADANGAN =
+            "https://cdn.jsdelivr.net/gh/aremakonveksi/jagakampung@main/version.json";
+
     private static final int TIMEOUT_KONEK = 20_000;
     private static final int TIMEOUT_BACA = 60_000;
 
@@ -77,49 +81,74 @@ public final class UpdateUtil {
 
     public static void cekVersi(final CekCallback cb) {
         new Thread(() -> {
-            HttpURLConnection konek = null;
+            Info info = null;
+            String pesanGagal = "";
+
             try {
-                URL url = new URL(URL_VERSION);
-                konek = (HttpURLConnection) url.openConnection();
-                konek.setConnectTimeout(TIMEOUT_KONEK);
-                konek.setReadTimeout(TIMEOUT_BACA);
-                konek.setInstanceFollowRedirects(true);
-                konek.setRequestProperty("User-Agent", "JagaKampung-Android");
-                konek.setRequestProperty("Cache-Control", "no-cache");
-
-                int kode = konek.getResponseCode();
-                if (kode != HttpURLConnection.HTTP_OK) {
-                    gagal(cb, "Server versi menjawab HTTP " + kode + "\n" + URL_VERSION);
-                    return;
-                }
-
-                String isi = bacaSemua(konek.getInputStream());
-                JSONObject json = new JSONObject(isi);
-
-                Info info = new Info();
-                info.versionCode = json.optInt("versionCode", 0);
-                info.versionName = json.optString("versionName", "");
-                info.catatan = json.optString("catatan", "");
-                info.apkUrl = json.optString("apkUrl", "");
-
-                if (info.versionCode <= 0 || info.apkUrl.isEmpty()) {
-                    gagal(cb, "version.json tidak lengkap (versionCode/apkUrl kosong)\n" + URL_VERSION);
-                    return;
-                }
-
-                final int terpasang = BuildConfig.VERSION_CODE;
-                MAIN.post(() -> {
-                    if (info.versionCode > terpasang) cb.onAdaUpdate(info);
-                    else cb.onTerbaru(BuildConfig.VERSION_NAME);
-                });
+                info = ambilInfo(URL_VERSION);
             } catch (Exception e) {
-                gagal(cb, "Gagal memeriksa versi: " + e.getClass().getSimpleName()
-                        + (e.getMessage() == null ? "" : " — " + e.getMessage())
-                        + "\n" + URL_VERSION);
-            } finally {
-                if (konek != null) konek.disconnect();
+                pesanGagal = jalanRingkas(e);
             }
+
+            // Sumber utama gagal -> coba cermin CDN
+            if (info == null) {
+                try {
+                    info = ambilInfo(URL_VERSION_CADANGAN);
+                } catch (Exception e) {
+                    pesanGagal = jalanRingkas(e);
+                }
+            }
+
+            if (info == null) {
+                gagal(cb, "Tidak bisa memeriksa update. Periksa koneksi internet lalu coba lagi."
+                        + (pesanGagal.isEmpty() ? "" : " (" + pesanGagal + ")"));
+                return;
+            }
+
+            final Info hasil = info;
+            final int terpasang = BuildConfig.VERSION_CODE;
+            MAIN.post(() -> {
+                if (hasil.versionCode > terpasang) cb.onAdaUpdate(hasil);
+                else cb.onTerbaru(BuildConfig.VERSION_NAME);
+            });
         }, "cek-versi").start();
+    }
+
+    /** Membaca version.json dari satu URL. Melempar exception bila gagal / tidak lengkap. */
+    private static Info ambilInfo(String alamat) throws Exception {
+        HttpURLConnection konek = null;
+        try {
+            URL url = new URL(alamat);
+            konek = (HttpURLConnection) url.openConnection();
+            konek.setConnectTimeout(TIMEOUT_KONEK);
+            konek.setReadTimeout(TIMEOUT_BACA);
+            konek.setInstanceFollowRedirects(true);
+            konek.setRequestProperty("User-Agent", "JagaKampung-Android");
+            konek.setRequestProperty("Cache-Control", "no-cache");
+
+            int kode = konek.getResponseCode();
+            if (kode != HttpURLConnection.HTTP_OK) {
+                throw new IllegalStateException("HTTP " + kode);
+            }
+
+            JSONObject json = new JSONObject(bacaSemua(konek.getInputStream()));
+            Info info = new Info();
+            info.versionCode = json.optInt("versionCode", 0);
+            info.versionName = json.optString("versionName", "");
+            info.catatan = json.optString("catatan", "");
+            info.apkUrl = json.optString("apkUrl", "");
+
+            if (info.versionCode <= 0 || info.apkUrl.isEmpty()) {
+                throw new IllegalStateException("version.json tidak lengkap");
+            }
+            return info;
+        } finally {
+            if (konek != null) konek.disconnect();
+        }
+    }
+
+    private static String jalanRingkas(Exception e) {
+        return e.getMessage() == null ? e.getClass().getSimpleName() : e.getMessage();
     }
 
     private static void gagal(CekCallback cb, String pesan) {
