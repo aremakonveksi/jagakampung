@@ -1,6 +1,6 @@
 {
-  "versionCode": 24,
-  "versionName": "1.1.4",
-  "catatan": "Pembaruan tampilan: tombol terisi, angka perlu ditangani merah dengan ikon peringatan, antrean laporan diurutkan sesuai urgensi. Admin punya halaman Cek Akun Warga (nonaktifkan, aktifkan, hapus).",
+  "versionCode": 25,
+  "versionName": "1.1.5",
+  "catatan": "Cek Update sekarang mencoba beberapa sumber (GitHub raw, jsDelivr, github.com) sehingga lebih tahan gangguan jaringan.",
   "apkUrl": "https://raw.githubusercontent.com/aremakonveksi/jagakampung/main/app-release.apk"
 }
