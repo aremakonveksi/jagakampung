@@ -34,20 +34,19 @@
                 android:layout_weight="1"
                 android:text="Dashboard" />
 
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnKeluar"
+                style="@style/JkTombolBahayaIsi"
                 android:layout_width="wrap_content"
-                android:layout_height="48dp"
-                android:background="?attr/selectableItemBackground"
-                android:clickable="true"
-                android:focusable="true"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center"
+                android:layout_height="40dp"
+                android:minHeight="0dp"
+                android:minWidth="0dp"
                 android:paddingStart="12dp"
-                android:paddingEnd="12dp"
+                android:paddingEnd="14dp"
+                android:stateListAnimator="@animator/tombol_pencet"
                 android:text="@string/logout"
-                android:textColor="@color/jk_text_secondary"
-                android:textSize="15sp" />
+                android:textSize="14sp"
+                app:icon="@drawable/ic_keluar" />
         </LinearLayout>
 
         <!-- 2. Zona perlu tindakan -->

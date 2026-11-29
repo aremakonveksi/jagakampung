@@ -39,20 +39,19 @@
                 android:text="@string/sub_home" />
         </LinearLayout>
 
-        <TextView
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btn_keluar"
+            style="@style/JkTombolBahayaIsi"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackground"
-            android:clickable="true"
-            android:focusable="true"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center"
+            android:layout_height="40dp"
+            android:minHeight="0dp"
+            android:minWidth="0dp"
             android:paddingStart="12dp"
-            android:paddingEnd="12dp"
+            android:paddingEnd="14dp"
+            android:stateListAnimator="@animator/tombol_pencet"
             android:text="@string/logout"
-            android:textColor="@color/jk_text_secondary"
-            android:textSize="15sp" />
+            android:textSize="14sp"
+            app:icon="@drawable/ic_keluar" />
     </LinearLayout>
 
     <LinearLayout
@@ -93,7 +92,8 @@
         android:layout_marginStart="24dp"
         android:layout_marginEnd="24dp"
         android:layout_marginTop="24dp"
-        android:orientation="vertical">
+        android:orientation="vertical"
+        android:visibility="gone">
 
         <TextView
             style="@style/JkLabel"

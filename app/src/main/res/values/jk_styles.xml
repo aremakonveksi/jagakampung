@@ -77,6 +77,14 @@
         <item name="android:letterSpacing">0</item>
         <item name="android:textColor">@color/jk_primary</item>
     </style>
+    <style name="JkTombolBahayaIsi" parent="JkTombol">
+        <item name="backgroundTint">@color/jk_danger</item>
+        <item name="android:textColor">@color/jk_surface</item>
+        <item name="iconTint">@color/jk_surface</item>
+        <item name="iconSize">18dp</item>
+        <item name="iconPadding">8dp</item>
+        <item name="iconGravity">textStart</item>
+    </style>
     <style name="JkTombolBahaya" parent="JkTombolTeks">
         <item name="android:textColor">@color/jk_danger</item>
     </style>

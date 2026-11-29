@@ -112,6 +112,11 @@ public class HomeActivity extends AppCompatActivity {
         String nama = profil.nama == null || profil.nama.isEmpty() ? "Warga" : profil.nama;
         tvSapaan.setText(getString(R.string.selamat_datang, nama));
 
+        // Menu laporan hanya untuk akun yang sudah disetujui admin.
+        // Saat menunggu/ditolak, tidak ada gunanya menawarkan tombol laporan.
+        View kartuMenu = findViewById(R.id.kartu_menu);
+        kartuMenu.setVisibility(profil.sudahDisetujui() ? View.VISIBLE : View.GONE);
+
         if (profil.sudahDisetujui()) {
             tvBadge.setText(R.string.status_approved);
             tvBadge.setBackgroundResource(R.drawable.bg_badge_hijau);
