@@ -179,11 +179,6 @@ public class CekAkunActivity extends Activity {
             ((TextView) convertView.findViewById(R.id.tvRtRw)).setText("RT " + a.rt + " / RW " + a.rw);
             ((TextView) convertView.findViewById(R.id.tvDibuat))
                     .setText("Dibuat " + LaporanUtil.formatTanggal(a.dibuatPada));
-            ((TextView) convertView.findViewById(R.id.tvLokasi))
-                    .setText(a.lokasi.isEmpty()
-                            ? "Lokasi pendaftaran: tidak tercatat"
-                            : "Lokasi pendaftaran: " + a.lokasi);
-
             TextView tvStatus = convertView.findViewById(R.id.tvStatusAkun);
             com.jagakampung.app.StatusUi.gayaiLabel(tvStatus,
                     "approved".equals(a.status) ? "selesai"

@@ -24,10 +24,10 @@ android {
         applicationId = "com.jagakampung.app"
         minSdk = 23
         targetSdk = 37
-        // ATURAN VERSI (permintaan user): versionName wajib 3 digit, mis. 3.0.1 lalu 3.0.2.
+        // ATURAN VERSI (permintaan user): versionName wajib 3 digit, mis. 1.1.3 lalu 1.1.4.
         // Jangan lompat nomor. versionCode bilangan bulat, naik 1 setiap build/rilis.
-        versionCode = 22
-        versionName = "3.0.1"
+        versionCode = 23
+        versionName = "1.1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

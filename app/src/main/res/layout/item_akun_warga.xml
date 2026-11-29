@@ -33,35 +33,34 @@
         style="@style/JkKeterangan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" />
+        android:layout_marginTop="4dp"
+        android:textSize="15sp" />
 
     <TextView
         android:id="@+id/tvRtRw"
         style="@style/JkLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp" />
+        android:layout_marginTop="8dp"
+        android:textColor="@color/jk_text"
+        android:textSize="15sp" />
 
     <TextView
         android:id="@+id/tvDibuat"
         style="@style/JkLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" />
-
-    <TextView
-        android:id="@+id/tvLokasi"
-        style="@style/JkLabel"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp" />
+        android:layout_marginTop="6dp"
+        android:textSize="14sp" />
 
     <TextView
         android:id="@+id/tvKondisi"
         style="@style/JkKeterangan"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="10dp" />
+        android:layout_marginTop="10dp"
+        android:fontFamily="sans-serif-medium"
+        android:textSize="15sp" />
 
     <LinearLayout
         android:layout_width="match_parent"

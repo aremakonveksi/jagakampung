@@ -150,7 +150,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Warga" />
+            android:text="Warga"
+            android:textSize="19sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -257,7 +258,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Per kategori" />
+            android:text="Per kategori"
+            android:textSize="19sp" />
 
         <LinearLayout
             android:id="@+id/boxKategori"

@@ -35,7 +35,6 @@ public class UsersRepository {
         public String peran;
         public String status;
         public String alasanTolak;
-        public String lokasi;
         public Boolean aktif;
         public long dibuatPada;
 
@@ -60,7 +59,7 @@ public class UsersRepository {
     }
 
     public void simpanProfilBaru(String uid, String nama, String email, String rt, String rw,
-                                 String lokasi, HasilCallback callback) {
+                                 HasilCallback callback) {
         Map<String, Object> data = new HashMap<>();
         data.put("nama", nama);
         data.put("email", email);
@@ -70,7 +69,6 @@ public class UsersRepository {
         data.put("status", STATUS_PENDING);
         data.put("aktif", true);
         data.put("dibuatPada", ServerValue.TIMESTAMP);
-        if (lokasi != null && !lokasi.isEmpty()) data.put("lokasi", lokasi);
 
         usersRef.child(uid).setValue(data)
                 .addOnCompleteListener(task -> {
